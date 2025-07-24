@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FakeTube</title>
+</head>
+<body>
+    <h1>Welcome to FakeTube 📺</h1>
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <input type="submit" value="Upload">
+    </form>
+    <h2>Uploaded Videos</h2>
+    {% for video in videos %}
+        <div>
+            <video width="320" height="240" controls>
+                <source src="{{ url_for('uploaded_file', filename=video) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p>{{ video }}</p>
+        </div>
+    {% endfor %}
+</body>
+</html>
